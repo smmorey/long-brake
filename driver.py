@@ -65,8 +65,8 @@ depo_events_timing = np.array([1]) #array n_depo_events long that sets when depo
 # building boulder distribution
 
 # load in boulder distribution files
-depo_distances_1 = np.load('brake_boulder_locations_1.npy')
-depo_sizes_1 = np.load('brake_boulder_sizes_1.npy')
+depo_distances_1 = np.load('brake_boulder_locations.npy')
+depo_sizes_1 = np.load('brake_boulder_sizes.npy')
 
 #note: size and distance arrays go together, so the first element in size gets put at the position indicated by the first element in distance, and so on
 #depo_distances_1 = np.concatenate((depo_distances_1a, depo_distances_1b, depo_distances_1c, depo_distances_1d), axis=None)
