@@ -32,8 +32,8 @@ hack_c = 0.01 #Hack's law coefficient
 hack_exp = 0.6 #Hack's law exponent
 
 delay_timescale = 10000.
-run_time =  20000 #years
-record_time_int =  500 #years
+run_time =  20#20000 #years
+record_time_int = 10#500 #years
 timestep = 1 #years
 
 #uplift: currently imposes the same value everywhere. Just change the next line to have spatial variability.
@@ -99,7 +99,7 @@ weibull_scale = meanq/(sp.gamma(1+(1/weibull_k)))
 #weibull_scale = 5.0#calc'ed outside with sp.special.gamma() ; shifts distribution higher or lower discharge
 
 suffix = 'test_1' #text string to append onto run data
-
+track_block_sizes = False
 print('Running brake: gamma ', str(gamma), ' and hillslope block size ', str(side_length))
 
 
@@ -107,5 +107,5 @@ print('Running brake: gamma ', str(gamma), ' and hillslope block size ', str(sid
 incision.run_model(run_time, timestep, record_time_int, imposed_rock_uplift_rate, delay_timescale, gamma, 
 					side_length, suffix, n_cells, dx, bed_k, hillslope_block_k, fluvial_block_k, z_0, tau_c, 
 					weibull_k, weibull_scale, depo_blocks_info, depo_events_timing, chan_width, k_w,
-					hack_c, hack_exp, area_0)
+					hack_c, hack_exp, area_0, track_block_sizes)
 print('DONE')

@@ -340,7 +340,7 @@ class Brake(object):
         mean_incision_rate = np.mean(self.incision_memory[:, x])
         self.time_avg_inc_rate_array[x] = mean_incision_rate
         lam_rockfall = mean_incision_rate * self.gamma #GAMMA CONTROLS RATE OF BLOCK INPUT
-        num_new_blocks = int(self.rg.poisson(lam_rockfall * self.timestep, 1)) #number of new pieces
+        num_new_blocks = int(self.rg.poisson(lam_rockfall * self.timestep, 1)[0]) #number of new pieces
         return num_new_blocks
         
     def track_new_blocks(self, num_new_blocks, x, hillslope_block_k):
